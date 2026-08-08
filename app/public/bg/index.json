@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "comment": "内置背景图库检索表（spec.md R7.8.1）。file 字段以 gen: 前缀引用 src/data/bgGenerator.ts 的运行时程序化渐变图，无需真实图片文件；用户上传图以 data: URL 存于 campaign.assets，优先于本表命中。",
+  "entries": [
+    { "id": "study-day", "sceneType": "书房", "timeOfDay": "day", "file": "gen:study-day", "keywords": ["书房", "图书", "档案", "藏书", "研究室", "办公室"] },
+    { "id": "study-night", "sceneType": "书房", "timeOfDay": "night", "file": "gen:study-night", "keywords": ["书房", "图书", "档案", "藏书", "研究室", "办公室"] },
+    { "id": "street-day", "sceneType": "街道", "timeOfDay": "day", "file": "gen:street-day", "keywords": ["街道", "小巷", "码头", "广场", "街区", "城镇"] },
+    { "id": "street-night", "sceneType": "街道", "timeOfDay": "night", "file": "gen:street-night", "keywords": ["街道", "小巷", "码头", "广场", "街区", "城镇"] },
+    { "id": "forest-day", "sceneType": "森林", "timeOfDay": "day", "file": "gen:forest-day", "keywords": ["森林", "树林", "荒野", "丛林", "沼泽"] },
+    { "id": "forest-night", "sceneType": "森林", "timeOfDay": "night", "file": "gen:forest-night", "keywords": ["森林", "树林", "荒野", "丛林", "沼泽"] },
+    { "id": "tavern-day", "sceneType": "酒馆", "timeOfDay": "day", "file": "gen:tavern-day", "keywords": ["酒馆", "旅店", "客栈", "酒吧", "茶楼", "酒楼"] },
+    { "id": "tavern-night", "sceneType": "酒馆", "timeOfDay": "night", "file": "gen:tavern-night", "keywords": ["酒馆", "旅店", "客栈", "酒吧", "茶楼", "酒楼"] },
+    { "id": "dungeon-day", "sceneType": "地牢", "timeOfDay": "day", "file": "gen:dungeon-day", "keywords": ["墓室", "地窖", "地下", "牢狱", "洞窟", "下水道", "墓穴", "监狱"] },
+    { "id": "dungeon-night", "sceneType": "地牢", "timeOfDay": "night", "file": "gen:dungeon-night", "keywords": ["墓室", "地窖", "地下", "牢狱", "洞窟", "下水道", "墓穴", "监狱"] },
+    { "id": "church-day", "sceneType": "教堂", "timeOfDay": "day", "file": "gen:church-day", "keywords": ["教堂", "圣堂", "神殿", "祭坛", "礼拜"] },
+    { "id": "church-night", "sceneType": "教堂", "timeOfDay": "night", "file": "gen:church-night", "keywords": ["教堂", "圣堂", "神殿", "祭坛", "礼拜"] },
+    { "id": "coast-day", "sceneType": "海岸", "timeOfDay": "day", "file": "gen:coast-day", "keywords": ["海岸", "海港", "沙滩", "船", "悬崖"] },
+    { "id": "coast-night", "sceneType": "海岸", "timeOfDay": "night", "file": "gen:coast-night", "keywords": ["海岸", "海港", "沙滩", "船", "悬崖"] },
+    { "id": "mansion-day", "sceneType": "宅邸", "timeOfDay": "day", "file": "gen:mansion-day", "keywords": ["宅邸", "庄园", "别墅", "公馆", "城堡"] },
+    { "id": "mansion-night", "sceneType": "宅邸", "timeOfDay": "night", "file": "gen:mansion-night", "keywords": ["宅邸", "庄园", "别墅", "公馆", "城堡"] },
+    { "id": "ruins-day", "sceneType": "遗迹", "timeOfDay": "day", "file": "gen:ruins-day", "keywords": ["遗迹", "废墟", "古庙", "神庙", "陵墓", "坟"] },
+    { "id": "ruins-night", "sceneType": "遗迹", "timeOfDay": "night", "file": "gen:ruins-night", "keywords": ["遗迹", "废墟", "古庙", "神庙", "陵墓", "坟"] },
+    { "id": "void-day", "sceneType": "虚空", "timeOfDay": "day", "file": "gen:void-day", "keywords": ["虚空", "异空间", "梦境", "深渊", "星空", "异界"] },
+    { "id": "void-night", "sceneType": "虚空", "timeOfDay": "night", "file": "gen:void-night", "keywords": ["虚空", "异空间", "梦境", "深渊", "星空", "异界"] }
+  ],
+  "moodFallback": {
+    "daily": "gen:street-day",
+    "calm": "gen:street-day",
+    "tense": "gen:street-night",
+    "night": "gen:street-night",
+    "battle": "gen:dungeon-night",
+    "dread": "gen:dungeon-night",
+    "mystery": "gen:forest-night",
+    "holy": "gen:church-day",
+    "despair": "gen:void-night"
+  }
+}

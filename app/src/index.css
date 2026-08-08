@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* shadcn 令牌（深色化） */
+    --background: 224 18% 6%;
+    --foreground: 42 18% 88%;
+    --card: 220 20% 9%;
+    --card-foreground: 42 18% 88%;
+    --popover: 220 20% 9%;
+    --popover-foreground: 42 18% 88%;
+    --primary: 37 44% 60%;
+    --primary-foreground: 224 18% 6%;
+    --secondary: 220 14% 16%;
+    --secondary-foreground: 42 18% 88%;
+    --muted: 220 14% 16%;
+    --muted-foreground: 40 8% 60%;
+    --accent: 220 14% 18%;
+    --accent-foreground: 42 18% 88%;
+    --destructive: 2 39% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 12% 20%;
+    --input: 220 12% 22%;
+    --ring: 37 44% 60%;
+    --radius: 0.75rem;
+    --sidebar-background: 220 20% 8%;
+    --sidebar-foreground: 42 18% 88%;
+    --sidebar-primary: 37 44% 60%;
+    --sidebar-primary-foreground: 224 18% 6%;
+    --sidebar-accent: 220 14% 16%;
+    --sidebar-accent-foreground: 42 18% 88%;
+    --sidebar-border: 220 12% 20%;
+    --sidebar-ring: 37 44% 60%;
+
+    /* 帷幕 Table 设计令牌（design.md） */
+    --vt-base: #0d0f14;
+    --vt-panel: rgba(20, 24, 32, 0.62);
+    --vt-panel-border: rgba(255, 255, 255, 0.08);
+    --vt-text: #e8e4da;
+    --vt-text-dim: #9a958a;
+    --vt-text-sys: #6b675f;
+    --vt-success: #7fa77b;
+    --vt-fail: #b0544f;
+    --vt-warn: #c98f4a;
+
+    /* mood 氛围变量（默认 daily） */
+    --vt-accent: #c9a86a;
+    --vt-accent-border: rgba(201, 168, 106, 0.25);
+    --vt-bg-filter: none;
+    --vt-accent-soft: rgba(201, 168, 106, 0.12);
+  }
+
+  :root[data-mood='daily'] {
+    --vt-accent: #c9a86a;
+    --vt-accent-border: rgba(201, 168, 106, 0.25);
+    --vt-bg-filter: none;
+    --vt-accent-soft: rgba(201, 168, 106, 0.12);
+  }
+
+  :root[data-mood='night'] {
+    --vt-accent: #7d9bbd;
+    --vt-accent-border: rgba(125, 155, 189, 0.25);
+    --vt-bg-filter: hue-rotate(200deg) saturate(0.85) brightness(0.92);
+    --vt-accent-soft: rgba(125, 155, 189, 0.12);
+  }
+
+  :root[data-mood='battle'] {
+    --vt-accent: #b0544f;
+    --vt-accent-border: rgba(176, 84, 79, 0.35);
+    --vt-bg-filter: brightness(0.82) contrast(1.05);
+    --vt-accent-soft: rgba(176, 84, 79, 0.14);
+  }
+
+  :root[data-mood='mystery'] {
+    --vt-accent: #6e8f6a;
+    --vt-accent-border: rgba(110, 143, 106, 0.3);
+    --vt-bg-filter: saturate(0.9) brightness(0.9);
+    --vt-accent-soft: rgba(110, 143, 106, 0.12);
+  }
+
+  :root[data-mood='holy'] {
+    --vt-accent: #d6c08a;
+    --vt-accent-border: rgba(214, 192, 138, 0.35);
+    --vt-bg-filter: brightness(1.08) saturate(1.05);
+    --vt-accent-soft: rgba(214, 192, 138, 0.12);
+  }
+
+  :root[data-mood='despair'] {
+    --vt-accent: #8a8a8a;
+    --vt-accent-border: rgba(138, 138, 138, 0.2);
+    --vt-bg-filter: grayscale(0.7) brightness(0.72);
+    --vt-accent-soft: rgba(138, 138, 138, 0.1);
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100dvh;
+  }
+
+  body {
+    background-color: var(--vt-base);
+    color: var(--vt-text);
+    font-family: 'Noto Sans SC', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  /* 滚动条美化 */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+  }
+}
+
+@layer components {
+  /* 毛玻璃面板 */
+  .glass-panel {
+    background: var(--vt-panel);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--vt-panel-border);
+    border-radius: 12px;
+  }
+  .glass-panel-accent {
+    background: var(--vt-panel);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--vt-accent-border);
+    border-radius: 12px;
+  }
+}
+
+@layer utilities {
+  .font-serif-sc {
+    font-family: 'Noto Serif SC', serif;
+  }
+  .font-sans-sc {
+    font-family: 'Noto Sans SC', sans-serif;
+  }
+  .font-dice {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .text-vt {
+    color: var(--vt-text);
+  }
+  .text-vt-dim {
+    color: var(--vt-text-dim);
+  }
+  .text-vt-sys {
+    color: var(--vt-text-sys);
+  }
+  .text-vt-accent {
+    color: var(--vt-accent);
+  }
+  .bg-vt-accent-soft {
+    background: var(--vt-accent-soft);
+  }
+  .border-vt-accent {
+    border-color: var(--vt-accent-border);
+  }
+}
